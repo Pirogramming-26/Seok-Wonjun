@@ -1,0 +1,16 @@
+/* 원본 사이트와 같은 글꼴(넥슨 Lv1 고딕)을 불러와 "Nexon"이라는 이름을 붙임 */
+@font-face {
+    font-family: "Nexon";
+    src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_20-04@2.1/NEXON Lv1 Gothic OTF.woff") format("woff");
+}
+
+/* 브라우저 기본 스타일 지우기 */
+* {margin:0; padding:0; box-sizing:border-box;}
+body {
+    font-family:"Nexon", "Noto Sans KR", sans-serif;
+    font-size:16px; line-height:1;
+}
+h1, h2, h3 {font-size:16px; font-weight:normal;}
+ul, li {list-style:none;}
+a {color:inherit; text-decoration:none;}
+img {display:block;}

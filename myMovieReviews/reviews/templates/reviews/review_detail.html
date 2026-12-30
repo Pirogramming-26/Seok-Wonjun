@@ -1,0 +1,33 @@
+{% extends 'reviews/base.html' %}
+
+{% block title %}{{ review.title }} | my Movie reviews{% endblock %}
+
+{% block content %}
+  <article class="detail genre-{{ review.genre }}">
+    <h1>{{ review.title }}</h1>
+
+    <dl class="detail-info">
+      <dt>개봉년도</dt>
+      <dd>{{ review.release_year }}년</dd>
+
+      <dt>감독</dt>
+      <dd>
+        <a href="{% url 'reviews:director' review.director.id %}">{{ review.director.name }}</a>
+      </dd>
+
+      <dt>주연</dt>
+      <dd>{{ review.actors }}</dd>
+
+      <dt>장르</dt>
+      <dd>{{ review.get_genre_display }}</dd>
+
+      <dt>별점</dt>
+      <dd class="rating">★ {{ review.rating }}</dd>
+
+      <dt>러닝타임</dt>
+      <dd>{{ review.running_time_text }}</dd>
+    </dl>
+
+    <div class="detail-content">{{ review.content|linebreaks }}</div>
+  </article>
+{% endblock %}

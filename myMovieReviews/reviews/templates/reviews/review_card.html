@@ -1,0 +1,10 @@
+<li class="card genre-{{ review.genre }}">
+  <p class="card-genre">{{ review.get_genre_display }}</p>
+  <h2 class="card-title">
+    <a href="{% url 'reviews:detail' review.id %}">{{ review.title }}</a>
+  </h2>
+  <p class="card-info">
+    <span>{{ review.release_year }}년</span>
+    <span class="rating">★ {{ review.rating }}</span>
+  </p>
+</li>

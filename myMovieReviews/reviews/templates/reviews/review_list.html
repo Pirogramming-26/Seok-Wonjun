@@ -1,0 +1,39 @@
+{% extends 'reviews/base.html' %}
+
+{% block content %}
+  <form class="filter" action="{% url 'reviews:list' %}" method="get">
+    <label>
+      정렬
+      <select name="sort">
+        {% for value, name in sort_choices %}
+          <option value="{{ value }}" {% if value == sort %}selected{% endif %}>{{ name }}</option>
+        {% endfor %}
+      </select>
+    </label>
+
+    <label>
+      장르
+      <select name="genre">
+        <option value="">전체</option>
+        {% for value, name in genre_choices %}
+          <option value="{{ value }}" {% if value == genre %}selected{% endif %}>{{ name }}</option>
+        {% endfor %}
+      </select>
+    </label>
+
+    <label>
+      제목 검색
+      <input type="text" name="keyword" value="{{ keyword }}">
+    </label>
+
+    <button type="submit">적용</button>
+  </form>
+
+  <ul class="card-list">
+    {% for review in reviews %}
+      {% include 'reviews/review_card.html' %}
+    {% empty %}
+      <li class="empty">조건에 맞는 리뷰가 없어요.</li>
+    {% endfor %}
+  </ul>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}{{ devtool.name }}{% endblock %}
+
+{% block content %}
+<section class="panel">
+  <h1>{{ devtool.name }}</h1>
+  <dl>
+    <dt>종류</dt>
+    <dd>{{ devtool.kind }}</dd>
+    <dt>설명</dt>
+    <dd>{{ devtool.content|linebreaksbr }}</dd>
+  </dl>
+
+  <h2>이 개발툴을 사용하는 아이디어</h2>
+  <ul class="idea-links">
+    {% for idea in ideas %}
+      <li><a href="{% url 'ideas:detail' idea.pk %}">{{ idea.title }}</a></li>
+    {% empty %}
+      <li>아직 이 개발툴을 사용하는 아이디어가 없어요.</li>
+    {% endfor %}
+  </ul>
+
+  <div class="buttons">
+    <a class="button danger" href="{% url 'devtools:delete' devtool.pk %}">삭제</a>
+    <a class="button" href="{% url 'devtools:list' %}">목록</a>
+    <a class="button primary" href="{% url 'devtools:update' devtool.pk %}">수정</a>
+  </div>
+</section>
+{% endblock %}

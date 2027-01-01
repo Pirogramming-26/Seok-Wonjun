@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="page-head">
+  <h1>Idea List</h1>
+  <a class="button primary" href="{% url 'ideas:create' %}">아이디어 등록</a>
+</div>
+
+<form method="get" id="search-form" class="search-form" data-search-url="{% url 'ideas:search' %}">
+  <input type="search" name="keyword" value="{{ keyword }}" placeholder="제목, 설명, 개발툴로 검색" aria-label="검색어">
+  <select name="devtool" aria-label="개발툴">
+    <option value="">모든 개발툴</option>
+    {% for devtool in devtools %}
+      <option value="{{ devtool.pk }}" {% if devtool_id == devtool.pk|stringformat:"d" %}selected{% endif %}>{{ devtool.name }}</option>
+    {% endfor %}
+  </select>
+  <select name="sort" aria-label="정렬 기준">
+    {% for key, label in sort_choices %}
+      <option value="{{ key }}" {% if sort == key %}selected{% endif %}>{{ label }}</option>
+    {% endfor %}
+  </select>
+  <button type="submit" class="button">검색</button>
+</form>
+
+<div id="idea-results">
+  {% include "ideas/_idea_results.html" %}
+</div>
+{% endblock %}
+
+{% block script %}
+<script src="{% static 'js/idea_search.js' %}"></script>
+{% endblock %}

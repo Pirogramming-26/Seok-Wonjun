@@ -1,0 +1,30 @@
+<p class="result-count">아이디어 {{ page_obj.paginator.count }}개</p>
+
+<div class="card-grid">
+  {% for idea in page_obj %}
+    {% include "ideas/_idea_card.html" %}
+  {% empty %}
+    <p class="empty">
+      {% if keyword or devtool_id %}조건에 맞는 아이디어가 없어요.
+      {% else %}아직 등록한 아이디어가 없어요. <a href="{% url 'ideas:create' %}">첫 아이디어 등록하기</a>{% endif %}
+    </p>
+  {% endfor %}
+</div>
+
+{% if page_obj.has_other_pages %}
+<nav class="pagination" aria-label="페이지">
+  {% if page_obj.has_previous %}
+    <a href="{% querystring page=page_obj.previous_page_number %}">이전</a>
+  {% endif %}
+  {% for number in page_obj.paginator.page_range %}
+    {% if number == page_obj.number %}
+      <span class="current" aria-current="page">{{ number }}</span>
+    {% else %}
+      <a href="{% querystring page=number %}">{{ number }}</a>
+    {% endif %}
+  {% endfor %}
+  {% if page_obj.has_next %}
+    <a href="{% querystring page=page_obj.next_page_number %}">다음</a>
+  {% endif %}
+</nav>
+{% endif %}

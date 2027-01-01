@@ -1,0 +1,11 @@
+<article class="card">
+  <div class="thumbnail">
+    <img src="{{ idea.image.url }}" alt="{{ idea.title }} 이미지">
+    {% include "ideas/_star_button.html" %}
+  </div>
+  <div class="card-body">
+    <h3><a href="{% url 'ideas:detail' idea.pk %}">{{ idea.title }}</a></h3>
+    <p>예상 개발툴: {{ idea.devtool.name|default:"미정" }}</p>
+    {% include "ideas/_interest_control.html" %}
+  </div>
+</article>

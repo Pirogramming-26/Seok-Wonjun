@@ -1,0 +1,6 @@
+<button type="button"
+        class="star {% if idea.pk in starred_ids %}on{% endif %}"
+        data-idea="{{ idea.pk }}"
+        data-url="{% url 'ideas:star' idea.pk %}"
+        aria-pressed="{% if idea.pk in starred_ids %}true{% else %}false{% endif %}"
+        aria-label="찜하기">★</button>

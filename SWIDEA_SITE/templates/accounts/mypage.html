@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}마이페이지{% endblock %}
+
+{% block content %}
+<h1>{{ user.nickname|default:user.username }}님의 마이페이지</h1>
+
+<h2>내가 등록한 아이디어</h2>
+<div class="card-grid">
+  {% for idea in my_ideas %}
+    {% include "ideas/_idea_card.html" %}
+  {% empty %}
+    <p class="empty">아직 등록한 아이디어가 없어요. <a href="{% url 'ideas:create' %}">아이디어 등록하기</a></p>
+  {% endfor %}
+</div>
+
+<h2>내가 찜한 아이디어</h2>
+<div class="card-grid">
+  {% for idea in starred_ideas %}
+    {% include "ideas/_idea_card.html" %}
+  {% empty %}
+    <p class="empty">아직 찜한 아이디어가 없어요. <a href="{% url 'ideas:list' %}">아이디어 둘러보기</a></p>
+  {% endfor %}
+</div>
+{% endblock %}

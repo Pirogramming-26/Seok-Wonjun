@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}개발툴 삭제{% endblock %}
+
+{% block content %}
+<section class="panel narrow">
+  <h1>개발툴을 삭제할까요?</h1>
+  <p>"{{ devtool.name }}"을(를) 삭제합니다. 이 개발툴을 사용하던 아이디어는 지워지지 않고 개발툴만 비워집니다.</p>
+  <form method="post" class="buttons">
+    {% csrf_token %}
+    <a class="button" href="{% url 'devtools:detail' devtool.pk %}">취소</a>
+    <button type="submit" class="button danger">삭제</button>
+  </form>
+</section>
+{% endblock %}

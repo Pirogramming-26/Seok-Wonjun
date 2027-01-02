@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}{{ idea.title }}{% endblock %}
+
+{% block content %}
+<section class="panel">
+  <div class="detail">
+    <img class="detail-image" src="{{ idea.image.url }}" alt="{{ idea.title }} 이미지">
+    <div>
+      <div class="detail-title">
+        <h1>{{ idea.title }}</h1>
+        {% include "ideas/_star_button.html" %}
+        <span class="star-count" data-idea="{{ idea.pk }}">{{ star_count }}</span>
+      </div>
+      {% include "ideas/_interest_control.html" %}
+      <dl>
+        <dt>예상 개발툴</dt>
+        <dd>
+          {% if idea.devtool %}
+            <a href="{% url 'devtools:detail' idea.devtool.pk %}">{{ idea.devtool.name }}</a>
+          {% else %}
+            미정
+          {% endif %}
+        </dd>
+        <dt>아이디어 설명</dt>
+        <dd>{{ idea.content|linebreaksbr }}</dd>
+        <dt>작성자</dt>
+        <dd>{{ idea.author.nickname|default:idea.author.username }}</dd>
+        <dt>등록일</dt>
+        <dd>{{ idea.created_at|date:"Y-m-d H:i" }}</dd>
+      </dl>
+    </div>
+  </div>
+
+  <div class="buttons">
+    <a class="button danger" href="{% url 'ideas:delete' idea.pk %}">삭제</a>
+    <a class="button" href="{% url 'ideas:list' %}">목록</a>
+    <a class="button primary" href="{% url 'ideas:update' idea.pk %}">수정</a>
+  </div>
+</section>
+{% endblock %}

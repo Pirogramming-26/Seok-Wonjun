@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}{% if devtool %}개발툴 수정{% else %}개발툴 등록{% endif %}{% endblock %}
+
+{% block content %}
+<section class="panel narrow">
+  <h1>{% if devtool %}개발툴 수정{% else %}개발툴 등록{% endif %}</h1>
+  <form method="post">
+    {% csrf_token %}
+    {% include "_form_fields.html" %}
+    <button type="submit" class="button primary wide">SUBMIT</button>
+  </form>
+</section>
+{% endblock %}

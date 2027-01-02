@@ -1,0 +1,6 @@
+<div class="interest">
+  <span>아이디어 관심도</span>
+  <button type="button" class="interest-button" data-url="{% url 'ideas:interest' idea.pk %}" data-change="down" aria-label="관심도 내리기">-</button>
+  <strong class="interest-value" data-idea="{{ idea.pk }}">{{ idea.interest }}</strong>
+  <button type="button" class="interest-button" data-url="{% url 'ideas:interest' idea.pk %}" data-change="up" aria-label="관심도 올리기">+</button>
+</div>

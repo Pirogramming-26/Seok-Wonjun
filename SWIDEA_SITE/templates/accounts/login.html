@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}로그인{% endblock %}
+
+{% block content %}
+<section class="panel narrow">
+  <h1>로그인</h1>
+  <form method="post">
+    {% csrf_token %}
+    {% include "_form_fields.html" %}
+    <button type="submit" class="button primary wide">LOGIN</button>
+  </form>
+  <p class="center">아직 회원이 아니신가요? <a href="{% url 'accounts:signup' %}">회원가입</a></p>
+</section>
+{% endblock %}
